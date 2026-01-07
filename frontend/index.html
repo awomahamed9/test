@@ -1,0 +1,68 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>FARO RAG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">🔍</div>
+      <div>
+        <div class="title">FARO RAG</div>
+        <div class="subtitle">Intelligent Document Search</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span class="badge">👤 User</span>
+      <button id="admin-login-btn" class="btn btn-ghost">Admin Login</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-body">
+        <div class="chat">
+          <div id="messages" class="messages">
+            <div class="msg bot">
+              <div class="bubble">
+                👋 Welcome to FARO RAG. Ask a question about your uploaded documents.
+              </div>
+            </div>
+          </div>
+
+          <form id="chat-form" class="composer">
+            <input id="user-input" class="input" type="text" placeholder="Ask a question…" autocomplete="off" required />
+            <button id="send-btn" class="btn btn-primary" type="submit">
+              <span id="btn-text">Send</span>
+              <span id="btn-loader" class="loader hidden">⏳</span>
+            </button>
+          </form>
+
+          <div class="row">
+            <button id="clear-btn" class="btn btn-light" type="button">Clear chat</button>
+            <div class="status">
+              <span class="dot"></span>
+              <span id="status-text">Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    document.getElementById("admin-login-btn")?.addEventListener("click", async () => {
+      await window.startAdminLogin();
+    });
+  </script>
+</body>
+</html>

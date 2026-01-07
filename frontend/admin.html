@@ -1,0 +1,101 @@
+<!-- frontend/admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>FARO RAG - Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">🔍</div>
+      <div>
+        <div class="title">FARO RAG</div>
+        <div class="subtitle">Admin Dashboard</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span id="current-user" class="badge">👑 Admin</span>
+      <button id="logout-btn" class="btn btn-ghost">Logout</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab active" data-tab="upload">📤 Upload</button>
+          <button class="tab" data-tab="chat">💬 Ask</button>
+        </div>
+
+        <!-- Upload -->
+        <div id="upload-tab" class="tab-pane active">
+          <h2 class="h2">Upload documents</h2>
+          <p class="muted">Upload PDF/DOCX/TXT.</p>
+
+          <form id="upload-form" class="upload-form">
+            <input id="file-input" type="file" accept=".pdf,.docx,.txt" required />
+            <button id="upload-btn" class="btn btn-primary" type="submit">
+              <span id="upload-text">Upload</span>
+              <span id="upload-loader" class="loader hidden">⏳</span>
+            </button>
+          </form>
+
+          <div id="file-name" class="file-name">No file selected</div>
+          <div id="upload-status" class="upload-status"></div>
+
+          <h3 class="h3">Uploads (this session)</h3>
+          <div id="documents-list" class="docs"></div>
+        </div>
+
+        <!-- Chat -->
+        <div id="chat-tab" class="tab-pane">
+          <h2 class="h2">Ask questions</h2>
+          <p class="muted">Same chat as the user page, but you can upload too.</p>
+
+          <div class="chat">
+            <div id="messages" class="messages">
+              <div class="msg bot">
+                <div class="bubble">👋 Welcome Admin. Ask a question about the documents.</div>
+              </div>
+            </div>
+
+            <form id="chat-form" class="composer">
+              <input id="user-input" class="input" type="text" placeholder="Ask a question…" autocomplete="off" required />
+              <button id="send-btn" class="btn btn-primary" type="submit">
+                <span id="btn-text">Send</span>
+                <span id="btn-loader" class="loader hidden">⏳</span>
+              </button>
+            </form>
+
+            <div class="row">
+              <button id="clear-btn" class="btn btn-light" type="button">Clear chat</button>
+              <div class="status">
+                <span class="dot"></span>
+                <span id="status-text">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin-auth.js"></script>
+
+  <script src="admin.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    document.getElementById("logout-btn")?.addEventListener("click", () => {
+      window.cognitoLogout();
+    });
+  </script>
+</body>
+</html>

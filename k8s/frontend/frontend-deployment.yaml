@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-frontend
+  namespace: rag-services
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rag-frontend
+  template:
+    metadata:
+      labels:
+        app: rag-frontend
+    spec:
+      containers:
+        - name: rag-frontend
+          image: 894866952568.dkr.ecr.eu-central-1.amazonaws.com/faro-rag/rag-frontend:v2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80

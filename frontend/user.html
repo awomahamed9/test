@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FARO RAG - User Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>🔍 FARO RAG</h1>
+                    <p>Intelligent Document Search</p>
+                </div>
+                <div class="user-info">
+                    <span id="current-user">👤 User</span>
+                    <button id="logout-btn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Chat Container -->
+    <main class="container">
+        <div class="chat-container">
+            <!-- Messages Area -->
+            <div class="messages" id="messages">
+                <!-- Welcome message -->
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>👋 Welcome to FARO RAG! Ask me anything about the documents in our library.</p>
+                        <p class="tip">Try asking: "What is Kubernetes?" or "How does the chunking service work?"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-controls">
+                    <button type="button" id="clear-btn" class="clear-btn" title="Clear chat history">
+                        🗑️ Clear
+                    </button>
+                </div>
+                <form id="chat-form">
+                    <input 
+                        type="text" 
+                        id="user-input" 
+                        placeholder="Ask a question about documents..."
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" id="send-btn">
+                        <span id="btn-text">Send</span>
+                        <span id="btn-loader" class="loader hidden">⏳</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Status Indicator -->
+        <div class="status" id="status">
+            <span class="status-dot"></span>
+            <span id="status-text">Connected (Mock Mode)</span>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
